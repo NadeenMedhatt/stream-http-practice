@@ -201,8 +201,8 @@ const httpServer = http.createServer((req, res) => {
       res.end();
     }
   } else {
-    res.writeHead(404, { "content-type": "text/plain" });
-    res.end("404 Page Not Found");
+    res.writeHead(404, { "content-type": "application/json" });
+    res.end(JSON.stringify({ message: "404 Not Found" }));
   }
 });
 listen();
